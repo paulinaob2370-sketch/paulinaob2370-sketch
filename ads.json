@@ -11,5 +11,8 @@
     "src": "sample-ad.webm",
     "cta": "Visit sponsor",
     "url": ""
+  },
+  "download": {
+    "url": ""
   }
 }
