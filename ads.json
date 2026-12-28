@@ -1,0 +1,15 @@
+{
+  "banner": {
+    "advertiser": "MediaScope",
+    "title": "Your ad here",
+    "text": "Sponsor MediaScope and reach its users.",
+    "cta": "Learn more",
+    "url": ""
+  },
+  "video": {
+    "advertiser": "MediaScope",
+    "src": "sample-ad.webm",
+    "cta": "Visit sponsor",
+    "url": ""
+  }
+}

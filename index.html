@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MediaScope Gallery</title>
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <!-- Publicidad lateral izquierda -->
+    <aside class="side-ad side-ad-left" aria-label="Advertisement">
+      <span>ADVERTISEMENT</span>
+      <div id="ad-left">
+        <!-- Espacio para anuncio -->
+      </div>
+    </aside>
+
+    <!-- Publicidad lateral derecha -->
+    <aside class="side-ad side-ad-right" aria-label="Advertisement">
+      <span>ADVERTISEMENT</span>
+      <div id="ad-right">
+        <!-- Espacio para anuncio -->
+      </div>
+    </aside>
+
+    <header>
+      <h1>MediaScope Gallery</h1>
+      <button id="clear" type="button" hidden>Delete all</button>
+    </header>
+
+    <main>
+      <p class="rights">
+        Private to this browser. Download only content you own or have
+        permission to save.
+      </p>
+
+      <aside id="banner" hidden>
+        <div>
+          <small>SPONSORED · <span id="banner-by"></span></small>
+          <strong id="banner-title"></strong>
+          <span id="banner-text"></span>
+        </div>
+        <a
+          id="banner-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        ></a>
+      </aside>
+
+      <p id="status">Connecting to the extension…</p>
+      <div id="grid"></div>
+    </main>
+
+    <div id="ad" role="dialog" aria-label="Advertisement" hidden>
+      <div class="bar">
+        <span>ADVERTISEMENT · <span id="ad-by"></span></span>
+        <button id="ad-close" type="button" disabled>Loading…</button>
+      </div>
+
+      <video id="ad-video" playsinline muted></video>
+
+      <div class="bar">
+        <button id="ad-sound" type="button">Unmute</button>
+        <a id="ad-link" target="_blank" rel="noopener noreferrer" hidden></a>
+      </div>
+    </div>
+
+    <script src="gallery.js"></script>
+  </body>
+</html>
