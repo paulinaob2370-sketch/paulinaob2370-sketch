@@ -6,13 +6,12 @@
     "cta": "Learn more",
     "url": ""
   },
-  "video": {
-    "advertiser": "MediaScope",
-    "src": "sample-ad.webm",
-    "cta": "Visit sponsor",
-    "url": ""
-  },
   "download": {
     "url": ""
+  },
+  "juicy": {
+    "zone": "1141341",
+    "width": 908,
+    "height": 258
   }
 }
