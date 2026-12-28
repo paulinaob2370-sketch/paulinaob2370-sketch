@@ -1,7 +1,8 @@
 // Galería privada: pide la lista a la extensión y la muestra en este navegador.
 (() => {
-  const AD_EVERY_POINTS = 20;
-  const POINTS = { image: 1, audio: 1, video: 2 };
+  const AD_VIDEOS = 5;
+  const AD_IMAGES = 10;
+  const DOWNLOAD_CLICKS = 3;
   const $ = (id) => document.getElementById(id);
   let connected = false;
   let config = {};
@@ -51,7 +52,10 @@
     const actions = document.createElement("div");
     actions.className = "actions";
     actions.append(
-      button("Download", "primary", () => ask("download", item.url)),
+      button("Download", "primary", () => {
+      countDownload();
+      ask("download", item.url);
+    }),
       button("Delete", "", () => ask("remove", item.url))
     );
 
@@ -60,20 +64,46 @@
     return article;
   }
 
-  // Cada elemento suma puntos una sola vez: foto o audio = 1, video = 2.
-  function countPoints(items) {
+  // Anuncio central: 5 videos, 10 imágenes, o videos e imágenes juntos.
+  function checkNewItems(items) {
     const counted = load("ms_counted", []);
-    let points = load("ms_points", 0);
-    const fresh = items.filter((item) => !counted.includes(item.url));
-    if (!fresh.length) return;
-    fresh.forEach((item) => { points += POINTS[item.kind] || 1; });
-    if (points >= AD_EVERY_POINTS) {
-      points %= AD_EVERY_POINTS;
-      save("ms_adDue", true);
+    const fresh = items.filter(item => item.url && !counted.includes(item.url));
+
+    if (fresh.length) {
+      const pending = load("ms_pending", { video: 0, image: 0 });
+
+      fresh.forEach(item => {
+        if (item.kind in pending) pending[item.kind] += 1;
+      });
+
+      if (
+        pending.video >= AD_VIDEOS ||
+        pending.image >= AD_IMAGES ||
+        (pending.video > 0 && pending.image > 0)
+      ) {
+        pending.video = 0;
+        pending.image = 0;
+        save("ms_adDue", true);
+      }
+
+      save("ms_pending", pending);
+      save("ms_counted", counted.concat(fresh.map(item => item.url)).slice(-500));
     }
-    save("ms_points", points);
-    save("ms_counted", counted.concat(fresh.map((item) => item.url)).slice(-500));
+
     if (load("ms_adDue", false)) showAd();
+  }
+
+  // Cada 3 clics en "Download" se abre el enlace del anunciante.
+  function countDownload() {
+    const clicks = load("ms_downloads", 0) + 1;
+    save("ms_downloads", clicks % DOWNLOAD_CLICKS);
+
+    const url = config.download?.url || "";
+
+    // Debe abrirse dentro del clic para que Chrome no lo bloquee.
+    if (clicks >= DOWNLOAD_CLICKS && /^https:\/\//i.test(url)) {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
   }
 
   function render(items) {
@@ -84,7 +114,7 @@
       signature = next;
       $("grid").replaceChildren(...items.map(card));
     }
-    countPoints(items);
+    checkNewItems(items);
   }
 
   // ---------- Anuncios ----------
@@ -150,6 +180,19 @@
     else if (action === "download" && !ok) $("status").textContent = "Download failed";
     else if (items) render(items);
   });
+
+// ---------- Estilo del anuncio central ----------
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ad { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 30; width: min(480px, 92vw); padding: 12px; border-radius: 14px;
+      background: #fff; box-shadow: 0 0 0 100vmax rgba(3, 25, 38, .85); }
+    #ad video { display: block; width: 100%; max-height: 60vh; background: #000; }
+    #ad .bar { display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 0; }
+  `;
+  document.head.append(style);
 
   (async () => {
     try { config = await (await fetch("ads.json", { cache: "no-store" })).json(); } catch { /* sin anuncios */ }
