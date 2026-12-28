@@ -1,46 +1,100 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+
     <title>MediaScope Gallery</title>
+
     <link rel="stylesheet" href="gallery.css" />
-    <meta name="juicyads-site-verification" content="a1f332828c2476ba3c14e93edd5dbaeb">
+
+    <!-- Verificación del sitio JuicyAds -->
+    <meta
+      name="juicyads-site-verification"
+      content="a1f332828c2476ba3c14e93edd5dbaeb"
+    />
+
+    <!-- JuicyAds v3.0 -->
+    <script
+      type="text/javascript"
+      data-cfasync="false"
+      async
+      src="https://poweredby.jads.co/js/jads.js">
+    </script>
   </head>
+
   <body>
-    <!-- Publicidad lateral izquierda -->
+
+    <!-- =================================
+         PUBLICIDAD LATERAL IZQUIERDA
+    ================================== -->
     <aside class="side-ad side-ad-left" aria-label="Advertisement">
       <span>ADVERTISEMENT</span>
+
       <div id="ad-left">
-        <!-- Espacio para anuncio -->
+        <ins id="1141314" data-width="158" data-height="168"></ins>
+
+        <script type="text/javascript" data-cfasync="false">
+          (adsbyjuicy = window.adsbyjuicy || []).push({
+            adzone: 1141314
+          });
+        </script>
       </div>
     </aside>
 
-    <!-- Publicidad lateral derecha -->
+
+    <!-- =================================
+         PUBLICIDAD LATERAL DERECHA
+    ================================== -->
     <aside class="side-ad side-ad-right" aria-label="Advertisement">
       <span>ADVERTISEMENT</span>
+
       <div id="ad-right">
-        <!-- Espacio para anuncio -->
+        <ins id="1141315" data-width="158" data-height="168"></ins>
+
+        <script type="text/javascript" data-cfasync="false">
+          (adsbyjuicy = window.adsbyjuicy || []).push({
+            adzone: 1141315
+          });
+        </script>
       </div>
     </aside>
 
+
+    <!-- =================================
+         ENCABEZADO
+    ================================== -->
     <header>
       <h1>MediaScope Gallery</h1>
-      <button id="clear" type="button" hidden>Delete all</button>
+
+      <button id="clear" type="button" hidden>
+        Delete all
+      </button>
     </header>
 
+
+    <!-- =================================
+         CONTENIDO PRINCIPAL
+    ================================== -->
     <main>
+
       <p class="rights">
         Private to this browser. Download only content you own or have
         permission to save.
       </p>
 
+      <!-- Banner publicitario -->
       <aside id="banner" hidden>
         <div>
-          <small>SPONSORED · <span id="banner-by"></span></small>
+          <small>
+            SPONSORED · <span id="banner-by"></span>
+          </small>
+
           <strong id="banner-title"></strong>
           <span id="banner-text"></span>
         </div>
+
         <a
           id="banner-link"
           target="_blank"
@@ -49,24 +103,53 @@
         ></a>
       </aside>
 
-      <p id="status">Connecting to the extension…</p>
+      <!-- Estado de conexión -->
+      <p id="status">
+        Connecting to the extension…
+      </p>
+
+      <!-- Galería -->
       <div id="grid"></div>
+
     </main>
 
+
+    <!-- =================================
+         ANUNCIO DE VIDEO EXISTENTE
+    ================================== -->
     <div id="ad" role="dialog" aria-label="Advertisement" hidden>
+
       <div class="bar">
-        <span>ADVERTISEMENT · <span id="ad-by"></span></span>
-        <button id="ad-close" type="button" disabled>Loading…</button>
+        <span>
+          ADVERTISEMENT · <span id="ad-by"></span>
+        </span>
+
+        <button id="ad-close" type="button" disabled>
+          Loading…
+        </button>
       </div>
 
       <video id="ad-video" playsinline muted></video>
 
       <div class="bar">
-        <button id="ad-sound" type="button">Unmute</button>
-        <a id="ad-link" target="_blank" rel="noopener noreferrer" hidden></a>
+        <button id="ad-sound" type="button">
+          Unmute
+        </button>
+
+        <a
+          id="ad-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        ></a>
       </div>
+
     </div>
 
+
+    <!-- JavaScript de MediaScope -->
     <script src="gallery.js"></script>
+
   </body>
 </html>
+
