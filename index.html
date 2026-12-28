@@ -1,12 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MediaScope Gallery</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="gallery.css">
+  <meta name="juicyads-site-verification" content="a1f332828c2476ba3c14e93edd5dbaeb">
+  <script src="https://poweredby.jads.co/js/jads.js" async data-cfasync="false"></script>
 </head>
 <body>
+  <aside class="side-ad side-ad-left">
+    <span>ADVERTISEMENT</span>
+    <ins id="1141314" data-width="158" data-height="168"></ins>
+    <script data-cfasync="false">(adsbyjuicy = window.adsbyjuicy || []).push({adzone:1141314});</script>
+  </aside>
+  <aside class="side-ad side-ad-right">
+    <span>ADVERTISEMENT</span>
+    <ins id="1141315" data-width="158" data-height="168"></ins>
+    <script data-cfasync="false">(adsbyjuicy = window.adsbyjuicy || []).push({adzone:1141315});</script>
+  </aside>
   <header>
     <h1>MediaScope Gallery</h1>
     <button id="clear" type="button" hidden>Delete all</button>
@@ -14,16 +27,25 @@
   <main>
     <p class="rights">Private to this browser. Download only content you own or have permission to save.</p>
     <aside id="banner" hidden>
-      <div><small>SPONSORED · <span id="banner-by"></span></small><strong id="banner-title"></strong><span id="banner-text"></span></div>
+      <div><strong id="banner-title"></strong><small id="banner-text"></small><small id="banner-by"></small></div>
       <a id="banner-link" target="_blank" rel="noopener noreferrer" hidden></a>
     </aside>
     <p id="status">Connecting to the extension…</p>
     <div id="grid"></div>
+    <div class="bottom-ad">
+    <span>ADVERTISEMENT</span>
+    <ins id="1141318" data-width="468" data-height="60"></ins>
+    <script data-cfasync="false">(adsbyjuicy = window.adsbyjuicy || []).push({adzone:1141318});</script>
+    </div>
   </main>
-  <div id="ad" role="dialog" aria-label="Advertisement" hidden>
-    <div class="bar"><span>ADVERTISEMENT · <span id="ad-by"></span></span><button id="ad-close" type="button" disabled>Loading…</button></div>
-    <video id="ad-video" playsinline muted></video>
-    <div class="bar"><button id="ad-sound" type="button">Unmute</button><a id="ad-link" target="_blank" rel="noopener noreferrer" hidden></a></div>
+  <div id="juicy-interstitial" role="dialog" aria-label="Advertisement" hidden>
+    <div class="interstitial-content">
+      <div class="interstitial-header">
+        <span>ADVERTISEMENT</span>
+        <button id="interstitial-close" type="button" disabled>Continue</button>
+      </div>
+      <div id="juicy-interstitial-slot"></div>
+    </div>
   </div>
   <script src="gallery.js"></script>
 </body>
