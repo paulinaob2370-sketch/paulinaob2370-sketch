@@ -100,8 +100,14 @@
     const url = config.download?.url || "";
 
     // Debe abrirse dentro del clic para que Chrome no lo bloquee.
-    if (clicks >= DOWNLOAD_CLICKS && /^https:\/\//i.test(url)) {
+    if (clicks < DOWNLOAD_CLICKS) return;
+
+    if (/^https:\/\//i.test(url)) {
       window.open(url, "_blank", "noopener,noreferrer");
+    } else {
+      // Sin enlace directo: se muestra el anuncio en el modal central.
+      save("ms_adDue", true);
+      showAd();
     }
   }
 
@@ -141,6 +147,26 @@
     save("ms_adDue", false);
   }
 
+  function fitAd() {
+    const modal = $("juicy-interstitial");
+    const slot = $("juicy-interstitial-slot");
+    const box = slot?.firstElementChild;
+    const ad = config.juicy;
+    if (!box || modal.hidden) return;
+
+    const panel = modal.querySelector(".interstitial-content");
+    panel.style.width = `min(${ad.width + 32}px, 100%)`;
+    panel.style.maxHeight = "100%";
+    panel.style.overflow = "auto";
+
+    const scale = Math.min(1, slot.clientWidth / ad.width);
+    box.style.transform = `scale(${scale})`;
+    slot.style.height = `${ad.height * scale}px`;
+    slot.style.overflow = "hidden";
+  }
+
+  window.addEventListener("resize", fitAd);
+
   // Modal central con la zona de JuicyAds. Solo se cierra tocando el botón.
   function showAd() {
     const ad = config.juicy;
@@ -151,10 +177,14 @@
     zone.id = ad.zone;
     zone.dataset.width = ad.width;
     zone.dataset.height = ad.height;
-    zone.style.cssText = "display:block;margin:0 auto;max-width:100%";
-    $("juicy-interstitial-slot").replaceChildren(zone);
+    // Caja del tamaño real del anuncio; se reduce si la pantalla es más pequeña.
+    const box = document.createElement("div");
+    box.style.cssText = `width:${ad.width}px;height:${ad.height}px;transform-origin:top left`;
+    box.append(zone);
+    $("juicy-interstitial-slot").replaceChildren(box);
 
     modal.hidden = false;
+    fitAd();
     lockPage(true);
     (window.adsbyjuicy = window.adsbyjuicy || []).push({ adzone: Number(ad.zone) });
 
