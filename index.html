@@ -1,155 +1,91 @@
 
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <title>MediaScope Gallery</title>
+  <title>MediaScope Gallery</title>
 
-    <link rel="stylesheet" href="gallery.css" />
+  <link rel="stylesheet" href="gallery.css">
 
-    <!-- Verificación del sitio JuicyAds -->
-    <meta
-      name="juicyads-site-verification"
-      content="a1f332828c2476ba3c14e93edd5dbaeb"
-    />
+  <meta
+    name="juicyads-site-verification"
+    content="a1f332828c2476ba3c14e93edd5dbaeb"
+  >
 
-    <!-- JuicyAds v3.0 -->
-    <script
-      type="text/javascript"
-      data-cfasync="false"
-      async
-      src="https://poweredby.jads.co/js/jads.js">
+  <!-- JuicyAds: librería principal -->
+  <script
+    src="https://poweredby.jads.co/js/jads.js"
+    async
+    data-cfasync="false">
+  </script>
+</head>
+
+<body>
+
+  <!-- Anuncio lateral izquierdo -->
+  <aside class="side-ad side-ad-left">
+    <span>ADVERTISEMENT</span>
+    <ins id="1141314" data-width="158" data-height="168"></ins>
+    <script data-cfasync="false">
+      (adsbyjuicy = window.adsbyjuicy || []).push({adzone:1141314});
     </script>
-  </head>
+  </aside>
 
-  <body>
+  <!-- Anuncio lateral derecho -->
+  <aside class="side-ad side-ad-right">
+    <span>ADVERTISEMENT</span>
+    <ins id="1141315" data-width="158" data-height="168"></ins>
+    <script data-cfasync="false">
+      (adsbyjuicy = window.adsbyjuicy || []).push({adzone:1141315});
+    </script>
+  </aside>
 
-    <!-- =================================
-         PUBLICIDAD LATERAL IZQUIERDA
-    ================================== -->
-    <aside class="side-ad side-ad-left" aria-label="Advertisement">
+  <header>
+    <h1>MediaScope Gallery</h1>
+    <button id="clear" type="button" hidden>Delete all</button>
+  </header>
+
+  <main>
+
+    <p class="rights">
+      Private to this browser. Download only content you own or have permission to save.
+    </p>
+
+    <aside id="banner" hidden></aside>
+
+    <p id="status">Connecting to the extension…</p>
+
+    <div id="grid"></div>
+
+    <!-- Banner inferior -->
+    <div class="bottom-ad">
       <span>ADVERTISEMENT</span>
 
-      <div id="ad-left">
-        <ins id="1141314" data-width="158" data-height="168"></ins>
+      <ins id="1141318" data-width="468" data-height="60"></ins>
 
-        <script type="text/javascript" data-cfasync="false">
-          (adsbyjuicy = window.adsbyjuicy || []).push({
-            adzone: 1141314
-          });
-        </script>
-      </div>
-    </aside>
-
-
-    <!-- =================================
-         PUBLICIDAD LATERAL DERECHA
-    ================================== -->
-    <aside class="side-ad side-ad-right" aria-label="Advertisement">
-      <span>ADVERTISEMENT</span>
-
-      <div id="ad-right">
-        <ins id="1141315" data-width="158" data-height="168"></ins>
-
-        <script type="text/javascript" data-cfasync="false">
-          (adsbyjuicy = window.adsbyjuicy || []).push({
-            adzone: 1141315
-          });
-        </script>
-      </div>
-    </aside>
-
-
-    <!-- =================================
-         ENCABEZADO
-    ================================== -->
-    <header>
-      <h1>MediaScope Gallery</h1>
-
-      <button id="clear" type="button" hidden>
-        Delete all
-      </button>
-    </header>
-
-
-    <!-- =================================
-         CONTENIDO PRINCIPAL
-    ================================== -->
-    <main>
-
-      <p class="rights">
-        Private to this browser. Download only content you own or have
-        permission to save.
-      </p>
-
-      <!-- Banner publicitario -->
-      <aside id="banner" hidden>
-        <div>
-          <small>
-            SPONSORED · <span id="banner-by"></span>
-          </small>
-
-          <strong id="banner-title"></strong>
-          <span id="banner-text"></span>
-        </div>
-
-        <a
-          id="banner-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          hidden
-        ></a>
-      </aside>
-
-      <!-- Estado de conexión -->
-      <p id="status">
-        Connecting to the extension…
-      </p>
-
-      <!-- Galería -->
-      <div id="grid"></div>
-
-    </main>
-
-
-    <!-- =================================
-         ANUNCIO DE VIDEO EXISTENTE
-    ================================== -->
-    <div id="ad" role="dialog" aria-label="Advertisement" hidden>
-
-      <div class="bar">
-        <span>
-          ADVERTISEMENT · <span id="ad-by"></span>
-        </span>
-
-        <button id="ad-close" type="button" disabled>
-          Loading…
-        </button>
-      </div>
-
-      <video id="ad-video" playsinline muted></video>
-
-      <div class="bar">
-        <button id="ad-sound" type="button">
-          Unmute
-        </button>
-
-        <a
-          id="ad-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          hidden
-        ></a>
-      </div>
-
+      <script data-cfasync="false">
+        (adsbyjuicy = window.adsbyjuicy || []).push({adzone:1141318});
+      </script>
     </div>
 
+  </main>
 
-    <!-- JavaScript de MediaScope -->
-    <script src="gallery.js"></script>
+  <!-- Intersticial reservado para nueva zona JuicyAds -->
+  <div id="juicy-interstitial" hidden>
+    <div class="interstitial-content">
+      <div class="interstitial-header">
+        <span>ADVERTISEMENT</span>
+        <button id="interstitial-close" type="button">Close</button>
+      </div>
 
-  </body>
+      <!-- Aquí se insertará el código de la nueva zona -->
+      <div id="juicy-interstitial-slot"></div>
+    </div>
+  </div>
+
+  <script src="gallery.js"></script>
+
+</body>
 </html>
-
