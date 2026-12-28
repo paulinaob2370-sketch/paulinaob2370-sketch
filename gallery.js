@@ -218,14 +218,6 @@
 
 (async () => {
     try { config = await (await fetch("ads.json", { cache: "no-store" })).json(); } catch { /* sin anuncios */ }
-    const banner = config.banner;
-    if (banner) {
-      $("banner-by").textContent = banner.advertiser || "";
-      $("banner-title").textContent = banner.title || "";
-      $("banner-text").textContent = banner.text || "";
-      setLink($("banner-link"), banner);
-      $("banner").hidden = false;
-    }
     ask("list");
     setTimeout(() => {
       if (!connected) $("status").textContent = "Extension not found. Enable MediaScope and reload this page (F5).";
