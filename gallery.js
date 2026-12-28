@@ -2,13 +2,12 @@
 (() => {
   const AD_VIDEOS = 5;
   const AD_IMAGES = 10;
-  const DOWNLOAD_CLICKS = 3;
+  const DOWNLOAD_CLICKS = 4;
   const $ = (id) => document.getElementById(id);
   let connected = false;
   let config = {};
   let signature = "";
   let countdown = null;
-  let loadTimer = null;
 
   const ask = (action, url) => window.postMessage({ source: "mediascope-page", action, url }, location.origin);
 
@@ -93,7 +92,7 @@
     if (load("ms_adDue", false)) showAd();
   }
 
-  // Cada 3 clics en "Download" se abre el enlace del anunciante.
+  // Cada 4 clics en "Download" se abre el enlace del anunciante.
   function countDownload() {
     const clicks = load("ms_downloads", 0) + 1;
     save("ms_downloads", clicks % DOWNLOAD_CLICKS);
@@ -118,56 +117,62 @@
   }
 
   // ---------- Anuncios ----------
+  const AD_WAIT_SECONDS = 5;
+
   function setLink(link, ad) {
     link.hidden = !/^https:\/\//i.test(ad.url || "");
     link.textContent = ad.cta || "Learn more";
     if (!link.hidden) link.href = ad.url;
   }
 
+  // Bloquea (o libera) todo lo que hay detrás del modal.
+  function lockPage(locked) {
+    document.querySelectorAll("body > header, body > main, body > .side-ad")
+      .forEach(node => { node.inert = locked; });
+    document.body.style.overflow = locked ? "hidden" : "";
+  }
+
   function closeAd() {
     clearInterval(countdown);
-    clearTimeout(loadTimer);
     countdown = null;
-    $("ad-video").pause();
-    $("ad").hidden = true;
+    $("juicy-interstitial").hidden = true;
+    $("juicy-interstitial-slot").replaceChildren();
+    lockPage(false);
     save("ms_adDue", false);
   }
 
+  // Modal central con la zona de JuicyAds. Solo se cierra tocando el botón.
   function showAd() {
-    const ad = config.video;
-    if (!ad?.src || !$("ad").hidden) return;
-    $("ad-by").textContent = ad.advertiser || "";
-    setLink($("ad-link"), ad);
-    $("ad-close").disabled = true;
-    $("ad-close").textContent = "Loading…";
-    $("ad").hidden = false;
-    $("ad-video").muted = true;
-    $("ad-sound").textContent = "Unmute";
-    $("ad-video").src = ad.src;
-    $("ad-video").play().catch(() => {});
-    loadTimer = setTimeout(closeAd, 5000); // Si no carga, no atrapa al usuario.
-  }
+    const ad = config.juicy;
+    const modal = $("juicy-interstitial");
+    if (!ad?.zone || !modal || !modal.hidden) return;
 
-  $("ad-video").addEventListener("playing", () => {
-    clearTimeout(loadTimer);
-    if (countdown) return;
-    let left = 3;
-    $("ad-close").textContent = `Close in ${left}`;
+    const zone = document.createElement("ins");
+    zone.id = ad.zone;
+    zone.dataset.width = ad.width;
+    zone.dataset.height = ad.height;
+    zone.style.cssText = "display:block;margin:0 auto;max-width:100%";
+    $("juicy-interstitial-slot").replaceChildren(zone);
+
+    modal.hidden = false;
+    lockPage(true);
+    (window.adsbyjuicy = window.adsbyjuicy || []).push({ adzone: Number(ad.zone) });
+
+    const close = $("interstitial-close");
+    let left = AD_WAIT_SECONDS;
+    close.disabled = true;
+    close.textContent = `Continue in ${left}`;
     countdown = setInterval(() => {
       left -= 1;
-      $("ad-close").textContent = left > 0 ? `Close in ${left}` : "Close ✕";
+      close.textContent = left > 0 ? `Continue in ${left}` : "Continue ✕";
       if (left <= 0) {
         clearInterval(countdown);
-        $("ad-close").disabled = false;
+        close.disabled = false;
       }
     }, 1000);
-  });
-  $("ad-video").addEventListener("error", closeAd);
-  $("ad-close").addEventListener("click", closeAd);
-  $("ad-sound").addEventListener("click", () => {
-    $("ad-video").muted = !$("ad-video").muted;
-    $("ad-sound").textContent = $("ad-video").muted ? "Unmute" : "Mute";
-  });
+  }
+
+  $("interstitial-close").addEventListener("click", closeAd);
   $("clear").addEventListener("click", () => {
     if (confirm("Delete everything from your gallery?")) ask("clear");
   });
@@ -181,20 +186,7 @@
     else if (items) render(items);
   });
 
-// ---------- Estilo del anuncio central ----------
-
-  const style = document.createElement("style");
-  style.textContent = `
-    #ad { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 30; width: min(480px, 92vw); padding: 12px; border-radius: 14px;
-      background: #fff; box-shadow: 0 0 0 100vmax rgba(3, 25, 38, .85); }
-    #ad video { display: block; width: 100%; max-height: 60vh; background: #000; }
-    #ad .bar { display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 6px 0; }
-  `;
-  document.head.append(style);
-
-  (async () => {
+(async () => {
     try { config = await (await fetch("ads.json", { cache: "no-store" })).json(); } catch { /* sin anuncios */ }
     const banner = config.banner;
     if (banner) {
